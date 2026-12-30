@@ -1,8 +1,8 @@
 {
   "name": "routespec",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "API versioning and route metadata toolkit for NestJS",
+  "author": "Chinmay Bhushan",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
