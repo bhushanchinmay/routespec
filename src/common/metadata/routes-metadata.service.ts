@@ -1,4 +1,4 @@
-import { Injectable, RequestMethod } from '@nestjs/common';
+import { Injectable, RequestMethod, Type } from '@nestjs/common';
 import { RouteMetadata } from './route-metadata.interface';
 import { DiscoveryService, Reflector } from '@nestjs/core';
 import { PATH_METADATA, METHOD_METADATA } from '@nestjs/common/constants';
@@ -16,15 +16,18 @@ export class RoutesMetadataService {
     const controllers = this.discoveryService.getControllers();
 
     for (const controllerWrapper of controllers) {
-      const instance = controllerWrapper.instance;
-      const metatype = controllerWrapper.metatype as Function | undefined;
+      const instance = controllerWrapper.instance as object | null;
+      const metatype = controllerWrapper.metatype as Type | null;
 
       // Guard against null or undefined wrappers.
       if (!instance || !metatype) continue;
 
       const controllerPath =
         (Reflect.getMetadata(PATH_METADATA, metatype) as string) ?? '';
-      const prototype = Object.getPrototypeOf(instance);
+      const prototype = Object.getPrototypeOf(instance) as Record<
+        string,
+        unknown
+      >;
 
       for (const methodName of Object.getOwnPropertyNames(prototype)) {
         if (methodName === 'constructor') continue;
