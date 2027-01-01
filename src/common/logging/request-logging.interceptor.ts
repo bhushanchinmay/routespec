@@ -67,7 +67,7 @@ export class RequestLoggingInterceptor implements NestInterceptor {
   }
 
   private resolveRoutePath(req: VersionedRequest): string | null {
-    const routePath = req.route?.path;
+    const { path: routePath } = (req.route ?? {}) as { path?: unknown };
     if (typeof routePath === 'string') {
       return routePath;
     }

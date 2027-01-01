@@ -6,9 +6,7 @@ import { RouteMetadata } from '../common/metadata/route-metadata.interface';
 @ApiExcludeController()
 @Controller('_internal')
 export class InternalController {
-  constructor(
-    private readonly routesMetadataService: RoutesMetadataService,
-  ) {}
+  constructor(private readonly routesMetadataService: RoutesMetadataService) {}
 
   @Get('routes')
   getRoutes(): RouteMetadata[] {

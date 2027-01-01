@@ -10,8 +10,6 @@ import {
   ApiVersion,
   VersionedRequest,
 } from '../common/versioning/version.types';
-import { UsersV1ResponseDto } from './dto/users-v1-response.dto';
-import { UsersV2ResponseDto } from './dto/users-v2-response.dto';
 
 @Injectable()
 export class VersionResponseInterceptor implements NestInterceptor {
@@ -28,10 +26,7 @@ export class VersionResponseInterceptor implements NestInterceptor {
       .pipe(map((payload) => this.formatPayload(payload, version)));
   }
 
-  private formatPayload(
-    payload: unknown,
-    version: ApiVersion,
-  ): UsersV1ResponseDto | UsersV2ResponseDto | unknown {
+  private formatPayload(payload: unknown, version: ApiVersion): unknown {
     if (!this.isStringArray(payload)) {
       return payload;
     }

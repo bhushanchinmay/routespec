@@ -1,11 +1,33 @@
 import { Test } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { App } from 'supertest/types';
 import { AppModule } from '../src/app.module';
 import { setupSwagger } from '../src/common/openapi/swagger.setup';
 
+// Only the parts of the OpenAPI document that these tests read.
+interface OpenApiDocument {
+  paths?: Record<
+    string,
+    {
+      get?: {
+        parameters?: { in?: string; name?: string }[];
+        responses?: Record<
+          string,
+          {
+            content?: Record<
+              string,
+              { schema?: { oneOf?: { $ref?: string }[] } }
+            >;
+          }
+        >;
+      };
+    }
+  >;
+}
+
 describe('App (e2e)', () => {
-  let app: INestApplication;
+  let app: INestApplication<App>;
 
   beforeAll(async () => {
     const moduleFixture = await Test.createTestingModule({
@@ -78,7 +100,7 @@ describe('App (e2e)', () => {
       .get('/docs-json')
       .expect(200)
       .expect((res) => {
-        const document = res.body;
+        const document = res.body as OpenApiDocument;
         const paths = document.paths ?? {};
         const usersOperation = paths['/users']?.get;
         const usersParameters = usersOperation?.parameters ?? [];
