@@ -1,7 +1,4 @@
-import {
-  CallHandler,
-  ExecutionContext,
-} from '@nestjs/common';
+import { CallHandler, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { lastValueFrom, of } from 'rxjs';
 import { RequestLoggingInterceptor } from '../src/common/logging/request-logging.interceptor';
@@ -68,7 +65,7 @@ describe('RequestLoggingInterceptor', () => {
     );
     expect(writeLogSpy).toHaveBeenCalledTimes(1);
 
-    const payload = writeLogSpy.mock.calls[0][0];
+    const [payload] = writeLogSpy.mock.calls[0] as [{ durationMs: number }];
     expect(payload).toMatchObject({
       event: 'http_request',
       method: 'GET',
@@ -113,7 +110,7 @@ describe('RequestLoggingInterceptor', () => {
     await lastValueFrom(interceptor.intercept(context, next));
 
     expect(writeLogSpy).toHaveBeenCalledTimes(1);
-    const payload = writeLogSpy.mock.calls[0][0];
+    const [payload] = writeLogSpy.mock.calls[0] as [{ durationMs: number }];
     expect(payload).toMatchObject({
       path: '/_internal/routes',
       route: '_internal/routes',
