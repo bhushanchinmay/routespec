@@ -51,7 +51,7 @@ describe('RequestLoggingInterceptor', () => {
       }),
       getHandler: () => function handler() {},
       getClass: () => class TestController {},
-    } as ExecutionContext;
+    } as unknown as ExecutionContext;
 
     const next = {
       handle: () => of({ data: ['user1', 'user2'] }),
@@ -101,7 +101,7 @@ describe('RequestLoggingInterceptor', () => {
       }),
       getHandler: () => function handler() {},
       getClass: () => class TestController {},
-    } as ExecutionContext;
+    } as unknown as ExecutionContext;
 
     const next = {
       handle: () => of([]),
